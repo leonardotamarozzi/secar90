@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="description" content="Seu plano de 90 dias: treino, cardio, dieta e progresso.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Secar 90">
+  <title>Secar 90</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title" id="topbarTitle">Hoje</div>
+    <div class="topbar-sub" id="topbarSub"></div>
+  </header>
+
+  <main id="view" class="view" aria-live="polite"></main>
+
+  <nav class="tabbar" aria-label="Navegação principal">
+    <button class="tab active" data-tab="hoje" aria-label="Hoje">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Hoje</span>
+    </button>
+    <button class="tab" data-tab="treino" aria-label="Treino">
+      <svg viewBox="0 0 24 24"><path d="M2 10h2V7h3v10H4v-3H2zm5 1h10v2H7zm10-4h3v3h2v4h-2v3h-3z"/></svg>
+      <span>Treino</span>
+    </button>
+    <button class="tab" data-tab="dieta" aria-label="Dieta">
+      <svg viewBox="0 0 24 24"><path d="M7 2v8a3 3 0 0 0 2 2.8V22h2v-9.2A3 3 0 0 0 13 10V2h-1.5v6H10V2H8.5v6H8V2zm10 0c-2 0-3.5 2.5-3.5 6S15 13 16 13.5V22h2V2z"/></svg>
+      <span>Dieta</span>
+    </button>
+    <button class="tab" data-tab="progresso" aria-label="Progresso">
+      <svg viewBox="0 0 24 24"><path d="M3 20h18v2H3zm2-3 4-6 4 3 5-8 2 1.3-6.4 10.2-4-3L6.6 18z"/></svg>
+      <span>Progresso</span>
+    </button>
+  </nav>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <button class="sheet-close" data-close aria-label="Fechar">✕</button>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div id="timer" class="timer" hidden>
+    <div class="timer-label">Descanso</div>
+    <div class="timer-time" id="timerTime">0:00</div>
+    <div class="timer-actions">
+      <button class="btn btn-ghost" id="timerMinus">−15s</button>
+      <button class="btn btn-ghost" id="timerPlus">+15s</button>
+      <button class="btn btn-primary" id="timerStop">Pular</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
